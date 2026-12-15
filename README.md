@@ -14,7 +14,7 @@ L'application est écrite en JavaScript natif (modules ES), sans framework ni é
 
 ## Algorithme de recherche
 
-Version présente sur la branche `main`, écrite avec les méthodes de tableau (`filter`, `some`, `includes`).
+La branche `main` contient la version écrite avec les méthodes de tableau (`filter`, `some`, `includes`).
 
 **Préparation.** Au chargement, `index.js` passe en minuscules les ingrédients, l'appareil et les ustensiles de chaque recette.
 
@@ -55,8 +55,6 @@ Version présente sur la branche `main`, écrite avec les méthodes de tableau (
 - Bootstrap 5.3.2 (feuille de style par CDN).
 - Polices Google Fonts (Anton, Mulish).
 
-`package.json` ne déclare aucune dépendance sur la branche `main`.
-
 ## Architecture
 
 ```
@@ -68,7 +66,7 @@ Version présente sur la branche `main`, écrite avec les méthodes de tableau (
 │   ├── header.js             # En-tête et barre de recherche principale
 │   ├── menu.js               # Carte d'une recette
 │   ├── filter-recipes.js     # Menus déroulants, tags et filtrage par tag
-│   └── filter.js             # Ancienne fabrique de recherche (non utilisée par index.js)
+│   └── filter.js             # Première version de la recherche principale
 ├── css/styles.css
 └── assets/                   # Photos des recettes et images de l'interface
 ```
@@ -96,23 +94,6 @@ python3 -m http.server 8000
 
 puis ouvrir `http://localhost:8000`.
 
-## Tests
+## Limites connues
 
-Aucun test. Le script `npm test` de `package.json` est le script par défaut de `npm init`, qui se termine en erreur.
-
-## Variables d'environnement
-
-Aucune.
-
-## Déploiement / CI
-
-Aucune configuration de déploiement ni d'intégration continue dans le dépôt.
-
-## Points à confirmer
-
-- `factories/filter.js` importe `dompurify` par un nom de module nu, alors que `package.json` ne déclare pas cette dépendance sur `main` et qu'aucun bundler n'est utilisé. Ce module, chargé par `index.html` mais non utilisé par `index.js`, ne peut vraisemblablement pas se charger dans le navigateur.
-- Dans `factories/filter-recipes.js`, le gestionnaire de clic d'un tag utilise `filterType` et `filterValue`, et le champ de recherche d'un menu déroulant utilise `initialRecipes`, sans que ces identifiants soient définis dans le module : comportement à vérifier dans le navigateur.
-- Après une recherche principale, la barre de filtres est reconstruite alors que `activeFilters` est conservé : l'affichage des tags déjà sélectionnés est à vérifier.
-- L'en-tête annonce « plus de 1500 recettes » ; le jeu de données en contient 50.
-- La branche `jsnative` versionne le dossier `node_modules/`.
-- Aucun document de comparaison de performances entre les deux variantes de l'algorithme n'est présent dans le dépôt.
+Une nouvelle recherche principale reconstruit les menus : les tags déjà choisis restent appliqués mais ne sont plus affichés. Recharger la page pour les réinitialiser.
